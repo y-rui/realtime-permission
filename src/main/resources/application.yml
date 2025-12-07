@@ -1,0 +1,49 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: realtime-permission
+
+  # MySQL 数据库配置
+  datasource:
+    url: jdbc:mysql://localhost:3306/permission_db?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # Redis 配置 (支持集群)
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: 
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 20
+          max-idle: 10
+          min-idle: 5
+      # 如需集群模式，取消下方注释
+      # cluster:
+      #   nodes:
+      #     - 192.168.1.1:6379
+      #     - 192.168.1.2:6379
+      #     - 192.168.1.3:6379
+
+# MyBatis-Plus 配置
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.example.permission.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# 权限模块配置
+permission:
+  # 权限缓存过期时间(秒)
+  cache-expire-seconds: 3600
+  # Redis 发布订阅频道名
+  channel-name: permission:update:channel
+  # WebSocket 端点路径
+  websocket-path: /ws/permission
